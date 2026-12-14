@@ -1,16 +1,28 @@
 # Steward
 
-Steward is a repo caretaker: you give it a repository and a goal, and it keeps that repository inside agreed health bounds, on a renewable lease, with every change proposed on a review branch.
+Steward is a workflow for maintaining a repository against measurable goals. You decide what may change, review the first fix, and choose whether to renew after 30 or 90 days.
 
-## Say this
+**Project status** — This repository contains the [design](DESIGN.md) and prompts you can use with a coding assistant. The Steward kit, CLI, and automated monitoring are still planned. You can run the audit manually today.
 
-Maintain an existing repo:
+## Start with a read-only audit
+
+Give a coding assistant access to a repository you maintain. Replace the bracketed text with your repository and goal, then paste this prompt.
 
 ```text
-Use Steward to maintain github.com/richardsondx/physics-in-lean.
-Goal: keep CI green, hold the sorry count at zero, and close audited gaps in rank order.
-Start with Stage 1. Do not commit anything yet.
+Audit [repository URL or local path] using Stage 1 of Steward.
+Goal: [one sentence, such as keeping CI green and builds under 10 minutes].
+
+Inspect the repository and available CI results without changing anything.
+Report the baseline, including any checks you could not verify.
+Rank up to 10 maintenance gaps by impact and link each to evidence.
+Draft a charter with measurable health bounds, allowed paths, exclusions,
+a spending limit, and actions that require my approval.
+Stop for review. Do not edit files, commit, or open pull requests.
 ```
+
+Review the proposed bounds against your baseline. Once you approve the charter, choose one small fix for a review branch. The proposed lease starts when you merge that fix.
+
+## Example prompts for the planned workflow
 
 Start a new repo for Steward to maintain:
 
@@ -31,7 +43,7 @@ Or: Use Steward to pause the lease on [repo]. Stop all watch runs. Keep the deci
 
 Steward runs in two stages, then loops.
 
-**Stage 1: Charter.** Steward reads the repo and returns a baseline and a draft Charter. The baseline records what passes, what fails, build and test times, dependency state, and known gaps. The Charter states what "maintained" means for this repo, the top gaps in rank order, what Steward may touch, and what it may not touch. Nothing runs until you approve or edit the Charter.
+**Stage 1: Charter.** Steward reads the repo and returns a baseline and a draft Charter. The baseline records what passes, what fails, build and test times, dependency state, and known gaps. The Charter states what "maintained" means for this repo, the top gaps in rank order, what Steward may touch, and what it may not touch. Maintenance begins only after you approve the Charter.
 
 **Stage 2: Lease.** You set three controls: autonomy (suggest, pull request, or auto-merge inside a proven fence), risk (conservative or balanced), and noise (weekly digest or alerts only). Steward then makes one small first fix on a branch. The lease starts when you merge that fix. A lease lasts 30 or 90 days and then expires.
 
@@ -66,15 +78,13 @@ A finish predicate says: done when X is true. A repo does not stay done. It regr
 
 So Steward uses a health predicate: a set of bounds the repo must stay inside for the whole lease. Each weekly run measures the repo against those bounds. A value outside its bound becomes a gap, ranked and audited like any other gap.
 
-Example, for Physics in Lean:
+For example, a library maintainer might choose these bounds.
 
-- CI is green on the default branch.
-- The sorry count is 0.
-- Full build time stays at or below the baseline recorded in the Charter.
+- CI passes on the default branch.
+- The full build takes at most 10 minutes.
 - No critical bug stays open for more than 7 days.
-- Every library repo in the index has a working CI workflow and a README badge that matches it.
 
-Physics in Lean is the first test case for a reason. Lean gives a cheap oracle for "better": code compiles or it does not, a proof checks or it does not, and a benchmark gives a number. Domains with a weak oracle, such as product UX, get a smaller autonomy setting in the Charter, not a larger one.
+Choose checks that reflect your project. A Lean library might require zero unfinished proofs. A web service might set a latency limit. Keep changes that need subjective judgment under human review.
 
 ## Capabilities
 
@@ -109,33 +119,23 @@ Physics in Lean is the first test case for a reason. Lean gives a cheap oracle f
 ## Weekly report sample
 
 ```text
-Steward weekly digest: physics-in-lean, lease day 21 of 30
+Steward weekly digest: example-library, lease day 21 of 30
 
-Health: CI green. Sorry count 0. Build 41 min (bound: 45 min). Deps: 1 stale.
+Health: CI green. Build 9 min (bound: 10 min). Deps: 1 stale.
 Shipped: 3 pull requests merged. 2 gaps closed. 0 reverts.
-Blocked: 1 gap parked to Jan 5. KerrMetric.lean fails under the new toolchain.
-Owned elsewhere: 1 gap. The expansion run owns it. Steward watches only.
-Next 3: update Mathlib pin, fix flaky test in lean-mass-gap, refresh README counts.
-One decision for you: raise the build bound to 50 min, or split the build? Reply A or B.
+Blocked: 1 gap parked to Jan 5. The parser fails under the new compiler.
+Owned elsewhere: 1 gap. The release team owns it. Steward watches only.
+Next 3: update a dependency, fix a flaky parser test, refresh README examples.
+One decision for you: raise the build bound to 12 min, or split the build? Reply A or B.
 Cost this week: [recorded in the ledger, per fix].
 ```
 
 Each claim in a digest links to a commit, a test run, or a benchmark. A digest asks for at most one decision.
 
-## Status
-
-Honest status, December 2, 2026:
-
-- Design v1 is written and approved. It is in `steward-design-v1.md` in the design record.
-- The first Stage 1 audit, on Physics in Lean, is done. It covers the hub repo and its library repos, checked live.
-- No repo is under a live lease yet.
-- The Steward kit is not built yet. There is no Steward check CLI yet.
-- Continuous watching is untested. The current design uses weekly runs plus a CI break alert, and treats constant watching as a claim to prove, not a feature to list.
-
 ## FAQ
 
 **Can Steward start a repo?**
-Yes. Say "use Steward to start and maintain [name]" and give one goal sentence. Steward creates the repo under a Charter from day 1: CI, a baseline, health bounds, and a decision log are set up inside the first lease, and the first commit is the Charter itself, on a branch you review.
+The design supports this. Say "use Steward to start and maintain [name]" and give one goal sentence. Steward creates the repo under a Charter from day 1: CI, a baseline, health bounds, and a decision log are set up inside the first lease, and the first commit is the Charter itself, on a branch you review.
 
 **Does Steward replace Handover?**
 No. Handover runs finite jobs with a proof of done. Steward holds a standing contract and calls Handover for large jobs inside a lease.
@@ -155,11 +155,11 @@ Repos with a cheap oracle: a compiler, a test suite, or a benchmark that settles
 ## Roadmap
 
 1. Build the Steward kit and its check CLI, as a Handover job with its own proof.
-2. Run the first 30 day lease on Physics in Lean, pull requests only. Bars: merge rate, revert rate, owner minutes per week, sorry count, build time.
-3. Test the independence claim: inject known flawed proofs and performance regressions, and record whether the verifier catches them without help.
+2. Pilot a 30-day lease using pull requests only. Track merge rate, revert rate, weekly review time, and the health measures in the Charter.
+3. Test the independence claim: inject known bugs and performance regressions, and record whether the verifier catches them without help.
 4. Test whether continuous watching beats weekly runs on the same repo, on cost and fix latency. Adopt it only if the numbers support it.
 5. Publish the lease and Charter templates so another owner can run Steward on a repo with a different oracle.
 
 ## License
 
-MIT. See the design record for the full reasoning behind v1, including the claims that did not survive review and the changes they forced.
+[MIT](LICENSE).

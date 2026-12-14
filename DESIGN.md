@@ -1,17 +1,12 @@
 # Steward — Design v1
-Date: 2026-12-02
-Run: Handover, both stages approved by Richardson, $2 hard cap.
-Roles: Gemini 4 Neon (capabilities), Opus 5.5 (user experience and README), GPT 6.2 Astra (first principles challenger).
-Kit: Handover, proven, ~/workspace/custom-skills/local-handover/
 
-## Result
-Steward is a separate contract on top of Handover, with a shared core.
-Handover ends. Steward renews.
+Steward adapts the Handover workflow for recurring repository maintenance.
+The repository owner or a designated maintainer sets the goals and approves the scope. This document calls that person the owner.
 The owner grants a lease, with a charter, for 30 or 90 days.
 Steward keeps the repo inside a health range during the lease.
 Steward never owns the repo for an unlimited time.
 
-## The two stages, changed for a standing tool
+## Maintenance workflow
 ### Stage 1 — Charter and takeover audit
 - The owner gives one line: repo, plus one goal sentence.
 - Steward reads the repo in silence: build, tests, issues, TODOs, commits, deps, perf.
@@ -27,13 +22,13 @@ Steward never owns the repo for an unlimited time.
 - The lease starts after the owner merges that first fix.
 - The lease renews only after a drift check and a new charter approval.
 
-## Health predicate, not a finish predicate
+## Health bounds
 - A finish predicate says: done when X is true.
 - A health predicate says: stay inside these bounds for the lease.
-- Example for Physics in Lean: CI green, sorry count at or below N, build time at or below T, no critical bug open over 7 days.
+- For example, CI must pass, builds must finish within 10 minutes, and critical bugs must close within 7 days. The owner selects bounds the project can measure.
 - A lease ends with a renewal report, not a done claim.
 
-## Capabilities (Gemini 4 Neon)
+## Capabilities
 ### Takeover and audit
 - Repo map: build, tests, deps, owners, dead code, debt, hidden rules.
 - Baseline snapshot: tests, perf, coverage, lint, known failures.
@@ -68,30 +63,30 @@ Steward never owns the repo for an unlimited time.
 - Weekly digest: shipped, blocked, next 3, at most one decision for the owner.
 - Cost and value ledger: time and spend per fix vs impact.
 
-## The 5 capabilities that kill it if missing (Gemini 4 Neon)
+## Essential capabilities
 - Gap scanner. Without it, Steward is a task runner, not a maintainer.
 - Takeover map plus baseline. Without it, first commits break hidden rules.
 - Independent verifier plus judge. Without it, errors compound in silence.
 - Envelope plus rollback. Without it, the owner will not grant merge rights.
 - Durable decision log. Without it, each run repeats old mistakes.
 
-## First principles challenge (GPT 6.2 Astra)
-- Claim 1: Gaps are findable without the owner. Test: blind audit for 30 days on Physics in Lean, compare with the owner list.
+## First principles challenge
+- Claim 1: Gaps are findable without the owner. Test: audit a repository for 30 days, then compare the findings with an independent list from its maintainer.
 - Claim 2: Owner goals stay stable. Status: weak. Goals drift, so the charter renews each lease.
 - Claim 3: A cheap oracle for "better" exists. Status: strongest for Lean. Lean compiles, proofs check, benchmarks give truth. Weakest for UX and product repos.
 - Claim 4: Autonomous commits give net value. Test: 50 pull requests, measure merge rate, revert rate, owner minutes saved.
-- Claim 5: Generation and verification stay independent. Test: inject known flawed proofs and perf regressions, the verifier must catch them cold.
+- Claim 5: Generation and verification stay independent. Test: introduce known bugs and performance regressions in a test branch, the verifier must catch them cold.
 - Claim 6: Maintenance stays separate from direction. Fence it: no public API or proof-strategy change inside a lease.
 - Claim 7: Continuous watching beats weekly runs. Status: unproven. Default is weekly runs, plus a CI-break alert. Prove this claim before paying for constant watch.
 - Claim 8: Trust compounds. Status: not a default. The lease shrinks if review time or revert rate rises for 2 leases.
 
-## What breaks when time is infinite (GPT 6.2 Astra)
+## What breaks when time is infinite
 - Predicate: a repo regresses, so done never stays done.
 - Dead end: a dead end today may open next month, so Steward parks the item with a re-check date.
 - Budget: each run is cheap, the total over years is not, so each lease has its own cap.
 - Approval: consent decays as context changes, so approval expires with the lease.
 
-## User experience (Opus 5.5)
+## User experience
 - Start: one line, "use Steward to maintain [repo]", plus one goal sentence. No config form.
 - First fix: one small pull request earns trust before the lease goes live.
 - Weekly: one digest, same time, shipped, blocked, next 3, at most one ask.
@@ -99,38 +94,14 @@ Steward never owns the repo for an unlimited time.
 - Red items stop at once: breaking API, data loss, security tradeoff, goal conflict.
 - Each claim in the digest links to a commit, a test run, or a benchmark.
 
-## Name
-- Recommended: Steward. "use Steward to maintain xyz" reads well, and it promises care plus accountability.
-- Alternatives: Tend, RepoKeeper, Maintainer (clashes with the GitHub role), Overwatch (clashes with Blizzard).
+## Pilot plan
 
-## README structure (Opus 5.5)
-- Hero and one-liner: what it maintains for you.
-- Say this to start: copy-paste prompt examples.
-- How it works: Stage 1 Charter, Stage 2 Lease, diagram.
-- What it watches: gaps, bugs, perf, deps, tests, docs.
-- Your control panel: autonomy, risk, noise sliders.
-- What you will see weekly: sample digest.
-- Approvals and safety: tiers, rollback, audit log, kill switch.
-- Goals you can give it: example goal library, incl. Lean proofs.
-- Under the hood: coordinator, challenger, verifier, judge, in plain words.
-- FAQ and limits: what it will never do without you.
-- Quickstart for contributors: for humans who join a Steward repo.
+Choose a repository with reliable tests or benchmarks. Agree on health bounds with its maintainer and record the baseline before proposing any fixes.
 
-## First proof run
-- Repo: Physics in Lean, because Lean gives a strong oracle.
-- Lease: 30 days, pull requests only, no direct commits.
-- Bars: merge rate, revert rate, owner minutes, sorry count, build time.
-- If it fails there, it fails on weaker-oracle repos too.
+Run a 30-day lease with pull requests only. Track merge rate, revert rate, weekly review time, and the project’s health measures. At renewal, ask the maintainer whether the fixes justified the review time and cost.
 
-## Gaps
-- No kit exists for Steward yet. Queued: build a Steward field kit, with its own check CLI, as a new Handover run.
-- Claim 7 (continuous watch) stays unproven. Queued: test in the first lease.
-- No repo has been taken over. No commit has been made.
+## Open work
 
-## Cost and envelope
-- Cost: $0 in tool spend recorded for this design run, inside the $2 hard cap.
-- Allowed: design only, in this workspace folder.
-- Blocked: takeover, commits, push, deploy, contact.
-
-## Next step
-- Richardson picks: build the Steward kit, or run Stage 1 charter audit on Physics in Lean as the proof.
+- Build the Steward kit and a CLI for checking the charter and lease.
+- Test whether an independent verifier catches known regressions.
+- Compare continuous monitoring with weekly checks on cost and time to fix.
