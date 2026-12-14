@@ -63,14 +63,11 @@ flowchart LR
     F --> C
 ```
 
-## How it differs from Handover
+## How Steward uses Handover
 
-Steward is built on [Handover](https://github.com/richardsondx/handover), which runs one finite job.
+[Handover](https://github.com/richardsondx/handover) is a workflow for completing a single task. You approve a plan and agree on what evidence will show the work is complete. Handover then carries out the plan and reports the evidence or explains what blocked the work.
 
-- Handover ends when its proof of done passes. Steward has no finish line; it holds a health range for the length of a lease.
-- Handover approves one plan. Steward approves a Charter, and that approval expires with the lease, because goals and context drift.
-- Handover reports a result or a dead end. Steward reports weekly, parks blocked items with a recheck date, and reports again at renewal.
-- Handover is the engine for single jobs inside Steward. A large fix inside a lease can run as its own Handover job, with its own proof of done.
+Steward applies that approach to recurring maintenance. For example, if a build exceeds the time limit in your Charter, Steward can use Handover to investigate the slowdown and verify a fix. Once the build is back within the limit, that task ends. Steward keeps checking build times until the lease expires.
 
 ## Health predicate
 
@@ -163,3 +160,7 @@ Repos with a cheap oracle: a compiler, a test suite, or a benchmark that settles
 ## License
 
 [MIT](LICENSE).
+
+## Author
+
+**Richardson Dackam** · [GitHub](https://github.com/richardsondx)
