@@ -1,8 +1,19 @@
-# Steward
+<h1 align="center"><img src="assets/steward.png" width="100%" alt="Steward — a ranger owl keeping watch beside a lantern"></h1>
 
-Steward is a workflow for maintaining a repository against measurable goals. You decide what may change, review the first fix, and choose whether to renew after 30 or 90 days.
+<p align="center"><strong>A caretaker for your repo. You set the rules.</strong></p>
 
-**Project status** — This repository contains the [design](DESIGN.md) and prompts you can use with a coding assistant. The Steward kit, CLI, and automated monitoring are still planned. You can run the audit manually today.
+<p align="center">
+  <a href="#start-with-a-read-only-audit">Run an audit</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="DESIGN.md">Design</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+A build that took six minutes now takes twelve. Which change slowed it down? Who’s already looking into it? What would prove it’s fixed?
+
+Steward gives your coding assistant a maintenance routine. You define what healthy means for your repo, decide which files are in bounds, and review the first fix. After 30 or 90 days, you decide whether to renew.
+
+> **Available today** — Run the read-only audit below with your coding assistant. The Steward kit, CLI, and automated monitoring are [on the roadmap](#roadmap).
 
 ## Start with a read-only audit
 
@@ -41,7 +52,7 @@ Or: Use Steward to pause the lease on [repo]. Stop all watch runs. Keep the deci
 
 ## How it works
 
-Steward runs in two stages, then loops.
+The proposed workflow starts with a charter and a lease. Weekly checks continue until the lease expires.
 
 **Stage 1: Charter.** Steward reads the repo and returns a baseline and a draft Charter. The baseline records what passes, what fails, build and test times, dependency state, and known gaps. The Charter states what "maintained" means for this repo, the top gaps in rank order, what Steward may touch, and what it may not touch. Maintenance begins only after you approve the Charter.
 
@@ -83,7 +94,7 @@ For example, a library maintainer might choose these bounds.
 
 Choose checks that reflect your project. A Lean library might require zero unfinished proofs. A web service might set a latency limit. Keep changes that need subjective judgment under human review.
 
-## Capabilities
+## Planned capabilities
 
 - **Takeover audit.** Repo map, baseline snapshot, and a list of secrets and permissions Steward can reach and must never touch.
 - **Watch.** Issues, TODOs, failing CI, stale dependencies, flaky tests, performance regressions, security notices, upstream changes.
