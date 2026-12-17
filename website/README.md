@@ -1,6 +1,6 @@
 # Steward website
 
-The [site](https://steward.nshipyard.com/) is a static companion to the manual workflow. The prompt builder works in the browser without a server API, account or repository connection. The practice exercise uses the [Trailhead example](../docs/demo.md).
+The [site](https://steward.nshipyard.com/) is a static companion to the link-and-goal workflow. The prompt builder works in the browser without a server API, account or repository connection. The practice exercise uses the [Trailhead example](../docs/demo.md).
 
 ## Run locally
 

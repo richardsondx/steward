@@ -2,7 +2,7 @@
 
 [First audit](../README.md#first-audit) · [Practice case](demo.md) · [Prompt library](playbook.md) · [Full design](../DESIGN.md)
 
-Steward is a set of prompts and templates you use with a coding assistant. You start each step and track permissions and dates yourself. The CLI, scheduled checks and automatic pause controls are [planned](../README.md#roadmap).
+[Start with the link and a goal](../START.md). Your assistant discovers the project and requests independent Handover review. The optional Git bridge checks committed evidence and lease dates. Steward has no built-in scheduler.
 
 ## What you can do today
 

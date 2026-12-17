@@ -1,5 +1,5 @@
 const audit =
-  "Audit the current repository without changing anything.\nGoal: All required CI checks pass on the latest default-branch commit.\n\nUse only readable project files and existing reports. Do not run project\nscripts, install packages, read secrets, edit files, or post anything.\n\n1. Identify the revision and report the goal as met, missed, or unknown.\n   Cite file paths and lines or run URLs. List evidence you cannot access.\n2. Rank up to 10 confirmed gaps by impact. Check for existing owners or\n   open fixes where visible. Keep unverified leads separate.\n3. Draft a maintenance charter with the goal, baseline, allowed paths,\n   exclusions, approval rules, and a time and spending cap.\n4. Recommend one small unclaimed fix, a verification step, and a rollback.\n   If evidence or ownership is unclear, ask for the missing information.\nStop for my review. This audit grants no permission to make changes.";
+  "Use https://github.com/richardsondx/steward (START.md) for a read-only audit of my project with independent Handover review.\nGoal: All required CI checks pass on the latest default-branch commit.";
 const get = (id) => document.getElementById(id);
 const goal = get("goal"),
   target = get("target"),

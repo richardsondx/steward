@@ -6,7 +6,7 @@
     <title>Steward · A caretaker for your repo</title>
     <meta
       name="description"
-      content="Run a read-only audit with your coding assistant. Check the evidence, choose one fix and decide what changes."
+      content="Paste a link and a goal. Get a read-only project audit with independent Handover review."
     />
     <meta
       property="og:image"
@@ -45,12 +45,12 @@
           </div>
           <div>
             <p>
-              Give your coding assistant one goal. Find what’s slipping, check
-              the evidence and choose one fix. The first audit leaves your files
-              untouched.
+              Paste the Steward link and a goal into your coding assistant.
+              Steward checks your project, asks Handover for an independent
+              review and suggests one fix. Your files stay untouched.
             </p>
             <div class="actions">
-              <a class="button" href="#audit">Build my prompt ↓</a
+              <a class="button" href="#audit">Choose a goal ↓</a
               ><a href="#practice">Try a sample</a>
             </div>
           </div>
@@ -58,8 +58,8 @@
       </div>
       <div class="bar">
         <div class="wrap">
-          <span>✦ &nbsp; Manual workflow</span><span>No install</span
-          ><span>No repo upload</span
+          <span>✦ &nbsp; Read-only first</span><span>No install</span
+          ><span>No site upload</span
           ><span>Works with your coding assistant</span>
         </div>
       </div>
@@ -68,17 +68,15 @@
           <small>01 / First audit</small>
           <h2>What should stay healthy?</h2>
           <p>
-            Pick a goal, then paste the prompt into a coding assistant with read
-            access to your project. Use read-only mode if available.
+            Choose a goal or write your own. Copy the two lines into your
+            assistant with the project open. No setup required.
           </p>
           <p>
-            Ask for the exact revision and inspect the evidence behind the top
-            finding. A missing test report leaves the result unknown.
+            A fresh reviewer checks the finding against the same revision.
+            If review is unavailable, Steward labels it <strong>Unverified</strong>.
+            Missing evidence leaves the goal unknown.
           </p>
-          <a
-            href="https://github.com/richardsondx/steward/blob/main/docs/playbook.md#missing-evidence"
-            >How to handle missing evidence ↗</a
-          >
+          <a href="https://github.com/richardsondx/handover">How Handover verifies findings ↗</a>
         </div>
         <div class="card">
           <label for="goal">Choose a starting point</label>
@@ -102,6 +100,7 @@
               Web app builds
             </option>
             <option value="">My own goal</option>
+            <option value="Every published rule count on law.nshipyard.com is traceable to its source revision and independent review evidence.">Law site · published counts</option>
           </select>
           <label for="target">Your goal</label>
           <textarea id="target" rows="3" maxlength="500">
@@ -189,13 +188,13 @@ All required CI checks pass on the latest default-branch commit.</textarea
           <details>
             <summary>02 &nbsp; Verify the change</summary>
             <p>
-              The author stops at a local diff. Ask another reviewer to repeat
+              The author stops at a local diff. Handover asks a fresh reviewer to repeat
               the check and compare the same measure before and after. You
               decide whether to merge.
             </p>
             <a
               href="https://github.com/richardsondx/steward/blob/main/docs/playbook.md#verify-the-change"
-              >Get the verification prompt ↗</a
+              >See the verification steps ↗</a
             >
           </details>
           <details>

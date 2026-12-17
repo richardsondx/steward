@@ -2,7 +2,7 @@
 
 [← First audit](../README.md#first-audit) · [Practice case](demo.md) · [Charter](../templates/charter.md) · [Digest](../templates/digest.md)
 
-Use one prompt at a time. In a new chat, include the latest audit, approved charter and relevant reports. Remove sensitive data first. These instructions depend on your assistant’s permissions. Keep access limited to what each step needs.
+Start with [the link and goal](../START.md). These optional follow-ups preserve the same approval and verification requirements. In a new chat, include the latest audit, approved charter and relevant reports. Remove sensitive data first. These instructions depend on your assistant’s permissions. Keep access limited to what each step needs.
 
 ## Missing evidence
 
@@ -32,7 +32,7 @@ Stop before committing, pushing, opening a PR or merging.
 
 ## Verify the change
 
-Give a separate reviewer the goal, original evidence, proposed diff and approved checks. Keep the merge decision with the maintainer.
+Use Handover supervised work for changes. Give a separate reviewer the goal, original evidence, proposed diff and approved checks. Keep the merge decision with the maintainer.
 
 ```text
 Independently review this patch against the attached charter. Do not edit.

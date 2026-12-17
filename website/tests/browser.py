@@ -20,6 +20,9 @@ with sync_playwright() as pw:
             t.locator("#prompt").text_content()
             == Path("README.md").read_text().split("```text\n")[1].split("\n```")[0]
         )
+        t.locator("#goal").select_option(index=5)
+        assert "law.nshipyard.com" in t.locator("#prompt").text_content()
+        assert "github.com/richardsondx/steward" in t.locator("#prompt").text_content()
         t.locator("#goal").select_option(index=4)
         t.locator("#copy").click()
         assert "first" in t.locator("#status").inner_text()
