@@ -1,4 +1,6 @@
-# Steward — Design v1
+# Steward — Proposed automation design
+
+> **Design proposal.** Today you run Steward manually with your coding assistant. See the [current workflow](docs/workflow.md#what-you-can-do-today) for supported steps. The automation below has not shipped.
 
 Steward adapts the Handover workflow for recurring repository maintenance.
 The repository owner or a designated maintainer sets the goals and approves the scope. This document calls that person the owner.

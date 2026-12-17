@@ -1,8 +1,9 @@
-<h1 align="center"><img src="assets/steward.png" width="100%" alt="Steward — a ranger owl keeping watch beside a lantern"></h1>
+<h1 align="center"><a href="https://steward.nshipyard.com/"><img src="assets/steward.png" width="100%" alt="Steward — a ranger owl keeping watch beside a lantern"></a></h1>
 
 <p align="center"><strong>A caretaker for your repo. You set the rules.</strong></p>
 
 <p align="center">
+  <a href="https://steward.nshipyard.com/#audit">Build an audit prompt</a> ·
   <a href="#first-audit">Quick start</a> ·
   <a href="docs/demo.md">Try a sample</a> ·
   <a href="docs/playbook.md">Prompt library</a> ·
@@ -10,11 +11,16 @@
   <a href="docs/workflow.md">How it works</a>
 </p>
 
-Steward helps you use a coding assistant to answer three questions about a repository. **What’s slipping? What should we fix first? How will we know it worked?**
+Steward is a set of prompts and templates for maintaining a repository with your coding assistant. Start with a read-only audit. Choose one fix, agree on limits, then ask a second reviewer to verify the result.
 
-Start with one goal. Get a ranked list of problems backed by evidence, then decide what your assistant may change. You can stop after the audit.
+| Where are you starting? | Try this |
+| --- | --- |
+| I want to see how it works. | [Practice on three README links](https://steward.nshipyard.com/#practice) in a fictional project. |
+| I have a repo to check. | [Build a prompt](https://steward.nshipyard.com/#audit) or [copy one below](#first-audit). |
+| I’ve picked a fix. | [Set limits](templates/charter.md), [approve the local patch](docs/playbook.md#first-fix) and [verify it independently](docs/playbook.md#verify-the-change). |
+| I’m coming back next week. | [Compare the latest evidence](docs/playbook.md#weekly-check) with your [last digest](templates/digest.md). |
 
-> **Ready today** — Copy the prompts into a coding assistant that can read your project. There’s nothing to install. You run each step yourself. The CLI and scheduled monitoring are [planned](#roadmap).
+**Nothing to install.** You start each step yourself. The website builds the prompt locally in your browser. Your coding assistant reads the project. A CLI and scheduled monitoring are [planned](#roadmap).
 
 ## First audit
 
@@ -56,6 +62,12 @@ Stop for my review. This audit grants no permission to make changes.
 | Missed | Confirm who owns the problem, then [scope one fix](docs/playbook.md#first-fix). |
 | Unknown | Provide the missing report or [narrow the question](docs/playbook.md#missing-evidence). |
 
+### What a useful finding looks like
+
+In the [Trailhead exercise](docs/demo.md), only **1 of 3** local README links works. The Install link points to a missing file. The Help link is broken too, but Pat already has a fix open.
+
+Fix only the Install link after approval. A second reviewer should find **2 of 3** working links. Keep the original goal open until the Help link also works.
+
 ## Keep it going
 
 A **charter** records what healthy means and what the assistant may touch. A **lease** sets an end date for that agreement. For a recurring routine, choose 30 or 90 days beginning when you merge the first reviewed fix.
@@ -74,6 +86,8 @@ For the proposed automation, explore the [workflow and safety rules](docs/workfl
 3. Test the independence claim: inject known bugs and performance regressions, and record whether the verifier catches them without help.
 4. Test whether continuous watching beats weekly runs on the same repo, on cost and fix latency. Adopt it only if the numbers support it.
 5. Test the starter templates on a second project with different health checks.
+
+[Website source and browser tests](website/README.md)
 
 ## License
 

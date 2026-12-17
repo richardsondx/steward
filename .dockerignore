@@ -1,0 +1,6 @@
+*
+!website/
+!website/public/
+!website/public/**
+!assets/
+!assets/steward.png
