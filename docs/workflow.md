@@ -1,12 +1,21 @@
-# The Steward design
+# How Steward works
 
-[← Quick start](../README.md) · [Manual playbook](playbook.md) · [Full specification](../DESIGN.md)
+[First audit](../README.md#first-audit) · [Practice case](demo.md) · [Prompt library](playbook.md) · [Full design](../DESIGN.md)
 
-> This page describes the proposed automation, including the FAQ and sample commands. Today you initiate each step yourself. Pausing or ending a session depends on the assistant you use.
+Steward is a set of prompts and templates you use with a coding assistant. You start each step and track permissions and dates yourself. The CLI, scheduled checks and automatic pause controls are [planned](../README.md#roadmap).
 
-## How it works
+## What you can do today
 
-The proposed workflow starts with a charter and a lease. Weekly checks continue until the lease expires.
+1. **Run a [read-only audit](../README.md#first-audit).** Pick one goal and identify the revision. Use existing files and reports only. Skip scripts, installs, secrets, edits and posting. Rank up to ten confirmed gaps and keep unverified leads separate. You can stop here.
+2. **Decide what the evidence supports.** If the goal is met, record the baseline. If the result is unknown, [request the missing evidence](playbook.md#missing-evidence). If the goal is missed, confirm the finding has no owner or open fix before proceeding.
+3. **Approve one [local fix](playbook.md#first-fix).** Fill in the [charter](../templates/charter.md) with allowed paths, checks, budget, review roles and rollback steps. Start on a clean review branch. The assistant stops at the diff, before committing, pushing, opening a pull request or merging.
+4. **[Verify independently](playbook.md#verify-the-change).** Have someone other than the author compare the same measure before and after. The maintainer decides whether to merge. A one-off fix ends here. For recurring work, record the merge date and set a reminder for expiry 30 or 90 days later.
+5. **Start each [weekly check](playbook.md#weekly-check) yourself.** Check dates and permissions first. Compare existing evidence with the last [digest](../templates/digest.md) or the original baseline. Keep this review read-only. Stop if paused, over budget, outside scope or past expiry, or if dates are unclear.
+6. **[Renew or pause](playbook.md#renew-or-pause).** At expiry, stop work. Review changes in goals, ownership, dependencies and costs. Record fresh approval and dates before resuming.
+
+## Proposed automation
+
+The remaining sections describe the design. The proposed default is a weekly check plus an alert if CI breaks. Continuous monitoring still needs to prove its value against weekly checks.
 
 **Stage 1: Charter.** Steward reads the repo and returns a baseline and a draft Charter. The baseline records what passes, what fails, build and test times, dependency state, and known gaps. The Charter states what "maintained" means for this repo, the top gaps in rank order, what Steward may touch, and what it may not touch. Maintenance begins only after you approve the Charter.
 
@@ -25,7 +34,8 @@ flowchart LR
     D5 --> D
     D --> E[Lease ends]
     E --> F[Drift check and renewal<br/>or pause]
-    F --> C
+    F -->|Fresh approval| C
+    F -->|Pause| G[Stop work]
 ```
 
 ## How Steward uses Handover
@@ -63,10 +73,10 @@ Choose checks that reflect your project. A Lean library might require zero unfin
 
 - **Envelope per lease.** The Charter names the paths Steward may touch, the spend cap, merge rights, and banned actions. Work outside the envelope stops and asks.
 - **Branches by default.** Steward proposes changes on review branches and pull requests. Direct commits and auto-merge apply only inside a fence that the Charter defines and a first lease has proven.
-- **Escalation tiers.** Green items (docs, patch dependencies, proven small fixes) run inside the envelope. Amber items batch into the weekly digest for one decision. Red items stop at once, including a breaking API change, data loss, a security tradeoff, or a conflict with the Charter goal.
+- **Escalation tiers.** Green items (docs, patch dependencies, proven small fixes) run inside the envelope. Amber items wait for a decision in the weekly digest and expire without approval. Red items stop at once, including a breaking API change, data loss, a security tradeoff, or a conflict with the Charter goal.
 - **Consent expires.** Approval covers one lease. At renewal, Steward runs a drift check first: what changed in the repo, in its dependencies, and in your goals. Renewal needs a fresh Charter approval.
-- **Rollback and kill switch.** Any lease can be paused in one instruction. Merges made under a lease can be reverted as a set, and the decision log shows what to revert and why.
-- **Kill metrics.** Two numbers shrink a lease on their own: your review time per week, and the revert rate. If either rises for two leases in a row, autonomy drops a level at renewal until both numbers recover.
+- **Rollback and kill switch.** Any lease can be paused in one instruction. The owner can revert the most recent merges as a group, and the decision log shows what to revert and why.
+- **Review effort and reverts.** If weekly review time or the revert rate rises for two consecutive leases, reduce the scope of the next lease.
 
 ## What Steward will never do without you
 
@@ -80,36 +90,40 @@ Choose checks that reflect your project. A Lean library might require zero unfin
 
 ## Weekly report sample
 
-```text
-Steward weekly digest: example-library, lease day 21 of 30
+Use the [digest template](../templates/digest.md) for a real review. This fictional example shows how missing evidence affects the overall result.
 
-Health: CI green. Build 9 min (bound: 10 min). Deps: 1 stale.
-Shipped: 3 pull requests merged. 2 gaps closed. 0 reverts.
-Blocked: 1 gap parked to Jan 5. The parser fails under the new compiler.
-Owned elsewhere: 1 gap. The release team owns it. Steward watches only.
-Next 3: update a dependency, fix a flaky parser test, refresh README examples.
-One decision for you: try splitting the build to restore headroom?
-Cost this week: [recorded in the ledger, per fix].
-```
+> **example-library · Day 21 of 30 · Revision abc1234 · Overall unknown**
+>
+> The build fell from 11 to 9 minutes, within the 10-minute limit. The required integration check has no result for this revision. The last green run covered an earlier commit.
+>
+> The release team owns the compiler issue. Recheck it next week. Three changes merged with no reverts. Review took 25 minutes. Spend is unknown.
+>
+> **Decision needed** — Can you share the integration report for abc1234?
 
-Each claim in a digest links to a commit, a test run, or a benchmark. A digest asks for at most one decision.
+Link each finding to its source. Record missing figures as unknown and ask for at most one decision.
 
 ## FAQ
 
 **Can Steward start a repo?**
-The design supports this. Say "use Steward to start and maintain [name]" and give one goal sentence. Steward creates the repo under a Charter from day 1: CI, a baseline, health bounds, and a decision log are set up inside the first lease, and the first commit is the Charter itself, on a branch you review.
+
+The current prompts assume an existing project. For practice without a repo, use the [sample audit](demo.md).
 
 **Does Steward replace Handover?**
-No. Handover runs finite jobs with a proof of done. Steward holds a standing contract and calls Handover for large jobs inside a lease.
 
-**What happens when Steward gets stuck?**
-It tries a second route, then a third. After three distinct routes fail on the same item, it parks the item with a recheck date and the reason, and moves to the next gap. A parked item is reported as parked, never as done.
+No. Handover covers one task. Steward applies the same approach to recurring maintenance.
 
-**What if Steward and another agent work on the same repo?**
-The gap audit checks for an existing owner before any fix starts. If an item is owned, Steward records the owner and watches.
+**What happens when a fix stalls?**
+
+Today, record the blocker and a recheck date in the charter’s decision log. The design proposes trying different approaches and escalating after a retry limit. It leaves the number of attempts open.
+
+**What if someone else owns the issue?**
+
+Record the owner and link to the open work. If ownership is unclear, stop and ask before editing.
 
 **How do I stop it?**
-Say "pause the lease on [repo]". Watch runs stop, open branches stay as they are, and the decision log stays readable. Say "end the lease" to close it with a final report.
 
-**Which repos suit Steward first?**
-Repos with a cheap oracle: a compiler, a test suite, or a benchmark that settles whether a change helped. The weaker the oracle, the lower the autonomy in the Charter.
+Stop active tasks in your assistant and disable any schedules or access you configured separately. Keep open branches and the decision log for review. The proposed one-command pause is still on the roadmap.
+
+**Which repos suit Steward best?**
+
+Start with a goal you can check cheaply, such as a passing test suite or a build time limit. Keep subjective decisions under human review.
